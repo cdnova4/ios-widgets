@@ -1,0 +1,36 @@
+{
+ "skill": "00a7b874.ce051d74",
+ "harness": "1.1",
+ "name": "Game Day",
+ "prompt": "A sports widget. Buttons for each sport in this order: NFL, NHL, NBA, then MLB greyed out while it's in its offseason, plus tabs for top 25 NCAAF and top 25 NCAAB matchups. In each sport my favorite team (Steelers, Bruins, Celtics, Yankees) is at the top and the rest are in time order, with the time of each game, and arrows to go through all the games for each day. No greeting: use that space for content. Look: closer to Apple design standards, fluid with the Apple design system.",
+ "look": {
+  "level": 3,
+  "style": "Apple Sports rows",
+  "idea": "My teams' games first, then every game by time",
+  "hero": "Sport tabs over Apple Sports style score rows",
+  "archetype": "color-coded list",
+  "palette": "system background, label and secondary label, team colors on the badges, system red for live games",
+  "type": "default"
+ },
+ "hosts": [
+  "site.api.espn.com",
+  "a.espncdn.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "every morning it shows that day's games or the next day that sports are on for that league; live scores only when I tap refresh",
+   "every": 1440
+  },
+  {
+   "kind": "poll",
+   "origin": "asked",
+   "words": "only every morning; otherwise I tap refresh",
+   "minutes": 60
+  }
+ ]
+}

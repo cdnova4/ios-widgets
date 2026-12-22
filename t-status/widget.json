@@ -1,0 +1,33 @@
+{
+ "skill": "c088a724.9b635553",
+ "harness": "1.1",
+ "name": "T Status",
+ "prompt": "Boston MBTA subway status for all lines, with my favorite line flagged most. Show where any outages are and for how long, with a rendering of the train lines in their colors and a clear mark when one is down.",
+ "look": {
+  "level": 2,
+  "style": "Apple transit list",
+  "idea": "Is the Blue Line running, and what else is down",
+  "hero": "Blue Line status word over its stop map",
+  "archetype": "color-coded list",
+  "palette": "near-black board, line colors, amber for trouble",
+  "type": "default"
+ },
+ "hosts": [
+  "api-v3.mbta.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 15
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 60
+  }
+ ]
+}
