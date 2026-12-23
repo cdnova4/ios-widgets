@@ -2,6 +2,15 @@
 
 Live MBTA arrival times for Boston's T. Shows your home station when you're near it, and switches to the nearest subway station when you're anywhere else.
 
+<p>
+  <img src="screenshots/demo.gif" width="300" alt="A live countdown at Park Street, then the widget switches to Harvard when the location changes and refresh is tapped">
+  <img src="screenshots/home-screen-dark.png" width="300" alt="Next Train in dark mode">
+</p>
+
+*Recorded in the iOS Simulator with live data ([how](../README.md#about-the-recordings)).*
+
+In the clip, the phone starts at Park Street (the home station). Its location then moves to Harvard Square, and a tap on refresh switches the widget to Harvard.
+
 ## Features
 
 - **Home or nearest:** on refresh, it checks your location. Within about 900 m of your home station it shows that station. Otherwise it looks up the closest subway station.
@@ -26,7 +35,7 @@ https://api-v3.mbta.com/stops?filter[route_type]=0,1&filter[location_type]=1
 - **Location privacy:** location is never stored, only the chosen station. Near home, coordinates never leave the phone. Elsewhere, they're rounded to about 100 m before going to the MBTA. If location is off or denied, it falls back to the home station.
 - Hosts: `api-v3.mbta.com`, `www.mbta.com` (row links open the station page).
 
-## Screenshots
+## Every size
 
 | Small | Medium |
 | --- | --- |

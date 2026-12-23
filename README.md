@@ -1,6 +1,13 @@
 # iOS Widgets
 
-My Home Screen and Lock Screen widgets for iPhone and iPad, built with Claude's widget runtime. Each widget is a single JavaScript file that pulls from a free public API and renders native SwiftUI views through the Claude app.
+Three Home Screen and Lock Screen widgets for iPhone and iPad: what game to watch, when the next train comes, and whether the T is running. Each one is a single JavaScript file that pulls from a free public API and renders as a native widget through the Claude app.
+
+| [Game Day](game-day/) | [Next Train](next-train/) | [T Status](t-status/) |
+| :---: | :---: | :---: |
+| <img src="game-day/screenshots/demo.gif" width="260" alt="Game Day: paging through tonight's NBA games, then stepping through the week's NFL games"> | <img src="next-train/screenshots/demo.gif" width="260" alt="Next Train: a live countdown at Park Street, then switching to Harvard when the location changes"> | <img src="t-status/screenshots/demo.gif" width="260" alt="T Status: refreshing a Blue Line delay and paging through the other alerts"> |
+| Every game, my teams and fantasy players first | Live countdown at the nearest station | Every subway line, and what's down |
+
+*Recorded in the iOS Simulator with live ESPN and MBTA data. [How these were made](#about-the-recordings).*
 
 ## Why I built these
 
@@ -14,10 +21,12 @@ My Home Screen and Lock Screen widgets for iPhone and iPad, built with Claude's 
 | [Next Train](next-train/) | **Boston (MBTA)** live arrivals at a home station you set, or at the nearest T station when you're away from it | MBTA V3 API + location |
 | [Game Day](game-day/) | NFL, NHL, NBA, NCAAF and NCAAB games with your teams first, TV channels, big-game flames and my **Sleeper fantasy players** tagged on each NFL game. The small size pins your favorite teams to the top. | ESPN public API (unofficial) + Sleeper roster snapshot |
 
+**Dark mode**
+
 <p>
-  <img src="t-status/screenshots/medium.png" width="32%" alt="T Status, medium size">
-  <img src="next-train/screenshots/medium.png" width="32%" alt="Next Train, medium size">
-  <img src="game-day/screenshots/medium.png" width="32%" alt="Game Day, medium size">
+  <img src="game-day/screenshots/home-screen-dark.png" width="32%" alt="Game Day and Next Train in dark mode">
+  <img src="next-train/screenshots/home-screen-dark.png" width="32%" alt="Next Train, with small T Status and Game Day widgets, in dark mode">
+  <img src="t-status/screenshots/home-screen-dark.png" width="32%" alt="T Status in dark mode">
 </p>
 
 ## Boston only
@@ -27,12 +36,6 @@ T Status and Next Train use the MBTA's data, so they only cover Boston's T (Red,
 ## Game Day and Sleeper
 
 On NFL games, Game Day shows which of my fantasy players are playing in that game, color-coded by Sleeper league, with a colored bar down the side of any game that has one of my players. Widgets can't reach the Sleeper API directly, so the rosters from both leagues are a snapshot stored in `game-day/widget.js` (the `FANTASY` list). To use it with your own team, replace that list with your players.
-
-<p>
-  <img src="game-day/screenshots/large.png" width="32%" alt="Game Day NFL view with fantasy players">
-  <img src="game-day/screenshots/large-nhl.png" width="32%" alt="Game Day NHL view">
-  <img src="game-day/screenshots/large-cbb.png" width="32%" alt="Game Day college basketball view">
-</p>
 
 ## Setup at a glance
 
@@ -67,10 +70,17 @@ ios-widgets/
 │   └── screenshots/
 ├── next-train/
 │   └── ...
-└── game-day/
-    └── ...
+├── game-day/
+│   └── ...
+└── demo/            # simulator app that recorded the clips
+    ├── record.sh
+    └── WidgetDemo.xcodeproj
 ```
 
-## About the screenshots
+## About the recordings
 
-The screenshots are rendered previews from the widget layout checker, using sample data, not photos of a real phone. Fonts are a close stand-in for Apple's San Francisco font, so real widgets look a little different.
+The GIFs and Home Screen screenshots are real WidgetKit widgets running this repo's `widget.js` files in the iOS Simulator, with live data. The gray dots mark taps.
+
+They don't run inside the Claude app, because the simulator can't install App Store apps. Instead, [`demo/`](demo/) has a small app that stands in for Claude's widget runtime, so spacing and small details can differ a little from the real thing. Its widgets are labeled "Widget Demo".
+
+The size galleries in each widget's README are rendered previews from the widget layout checker, using sample data.

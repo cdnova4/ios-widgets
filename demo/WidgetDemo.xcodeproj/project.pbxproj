@@ -1,0 +1,44 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	objectVersion = 77;
+	objects = {
+		16A2E561C536A77CBFD10490 = {isa = PBXProject; buildConfigurationList = 7B0247D4FB6596BA6BBA3F55; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = 22294E216BE9E629E37CAF9F; productRefGroup = C0497521D35D66866E3AF408; targets = (CE499DEA30CFCE118F4FE85D, 71D2C46AF01FEEEA54A0F541, 54B02AE91C8C6B0AAC069C84); };
+		22294E216BE9E629E37CAF9F = {isa = PBXGroup; children = (67F6274E0AC0BD892F9B1EC0, B9EEAF6A16CA49F37DF57620, E2AB7C65B21ED8CC1C3B642B, C0497521D35D66866E3AF408); sourceTree = "<group>"; };
+		C0497521D35D66866E3AF408 = {isa = PBXGroup; children = (CDA522D4353B166CC2DEE846, 8C6D22FF6F63FC6711CFA315, 5C108CE0FE89D0632CFCE75F); name = Products; sourceTree = "<group>"; };
+		67F6274E0AC0BD892F9B1EC0 = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		B9EEAF6A16CA49F37DF57620 = {isa = PBXFileSystemSynchronizedRootGroup; path = Widgets; sourceTree = "<group>"; };
+		E2AB7C65B21ED8CC1C3B642B = {isa = PBXFileSystemSynchronizedRootGroup; path = UITests; sourceTree = "<group>"; };
+		CDA522D4353B166CC2DEE846 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = WidgetDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C6D22FF6F63FC6711CFA315 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = WidgetDemoWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C108CE0FE89D0632CFCE75F = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = WidgetDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4C9A82EABCEA9EF8C626DA2 = {isa = PBXSourcesBuildPhase; files = (); };
+		E9206E2350D4947B0F9D8418 = {isa = PBXFrameworksBuildPhase; files = (); };
+		656E389D21C8DFC9E8F47E62 = {isa = PBXResourcesBuildPhase; files = (); };
+		C843D8B8EFFAF68A539EBE0B = {isa = PBXSourcesBuildPhase; files = (); };
+		9FFBCC19383EE9615F1CD5C7 = {isa = PBXFrameworksBuildPhase; files = (); };
+		462E4031546C0CC3F726224E = {isa = PBXResourcesBuildPhase; files = (); };
+		16E477B068241CC66B0034BB = {isa = PBXSourcesBuildPhase; files = (); };
+		566482326B72B08A9C43C273 = {isa = PBXFrameworksBuildPhase; files = (); };
+		65F877D62C2ECDCF751BCA4A = {isa = PBXResourcesBuildPhase; files = (); };
+		D3DCF429C679F9AF82EB9A3B = {isa = PBXCopyFilesBuildPhase; dstPath = ""; dstSubfolderSpec = 13; files = (E1DFFC8709F31A4987C8A883); name = "Embed widgets"; };
+		E1DFFC8709F31A4987C8A883 = {isa = PBXBuildFile; fileRef = 8C6D22FF6F63FC6711CFA315; settings = {ATTRIBUTES = (RemoveHeadersOnCopy); }; };
+		F85B7B377112C272BC87F3E7 = {isa = PBXShellScriptBuildPhase; files = (); inputPaths = ("$(SRCROOT)/../t-status/widget.js", "$(SRCROOT)/../next-train/widget.js", "$(SRCROOT)/../game-day/widget.js"); outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/t-status.js", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/next-train.js", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/game-day.js"); name = "Copy the widgets"; shellPath = /bin/sh; shellScript = "for w in t-status next-train game-day; do cp \"$SRCROOT/../$w/widget.js\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/$w.js\"; done"; };
+		4A4079E06EB2F7BA7A12821C = {isa = PBXTargetDependency; target = 71D2C46AF01FEEEA54A0F541; targetProxy = BB7F5AE6220C9828E5EC91FA; };
+		BB7F5AE6220C9828E5EC91FA = {isa = PBXContainerItemProxy; containerPortal = 16A2E561C536A77CBFD10490; proxyType = 1; remoteGlobalIDString = 71D2C46AF01FEEEA54A0F541; remoteInfo = 71D2C46AF01FEEEA54A0F541; };
+		C4D62B6DCCA08E5CAF06C018 = {isa = PBXTargetDependency; target = CE499DEA30CFCE118F4FE85D; targetProxy = 54105BDDBFE3F639D49CBE8F; };
+		54105BDDBFE3F639D49CBE8F = {isa = PBXContainerItemProxy; containerPortal = 16A2E561C536A77CBFD10490; proxyType = 1; remoteGlobalIDString = CE499DEA30CFCE118F4FE85D; remoteInfo = CE499DEA30CFCE118F4FE85D; };
+		CE499DEA30CFCE118F4FE85D = {isa = PBXNativeTarget; buildConfigurationList = 24CCED45949F87B6967226CE; buildPhases = (D4C9A82EABCEA9EF8C626DA2, E9206E2350D4947B0F9D8418, 656E389D21C8DFC9E8F47E62, D3DCF429C679F9AF82EB9A3B); buildRules = (); dependencies = (4A4079E06EB2F7BA7A12821C); fileSystemSynchronizedGroups = (67F6274E0AC0BD892F9B1EC0); name = WidgetDemo; productName = WidgetDemo; productReference = CDA522D4353B166CC2DEE846; productType = "com.apple.product-type.application"; };
+		71D2C46AF01FEEEA54A0F541 = {isa = PBXNativeTarget; buildConfigurationList = F2931002F3BD2262B2F05A36; buildPhases = (C843D8B8EFFAF68A539EBE0B, 9FFBCC19383EE9615F1CD5C7, 462E4031546C0CC3F726224E, F85B7B377112C272BC87F3E7); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (B9EEAF6A16CA49F37DF57620); name = WidgetDemoWidgets; productName = WidgetDemoWidgets; productReference = 8C6D22FF6F63FC6711CFA315; productType = "com.apple.product-type.app-extension"; };
+		54B02AE91C8C6B0AAC069C84 = {isa = PBXNativeTarget; buildConfigurationList = A9959C89A13C8135C2D4C140; buildPhases = (16E477B068241CC66B0034BB, 566482326B72B08A9C43C273, 65F877D62C2ECDCF751BCA4A); buildRules = (); dependencies = (C4D62B6DCCA08E5CAF06C018); fileSystemSynchronizedGroups = (E2AB7C65B21ED8CC1C3B642B); name = WidgetDemoUITests; productName = WidgetDemoUITests; productReference = 5C108CE0FE89D0632CFCE75F; productType = "com.apple.product-type.bundle.ui-testing"; };
+		327EFF72F3AFA9ACAE6DDFDA = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = "iphoneos"; IPHONEOS_DEPLOYMENT_TARGET = "26.0"; SWIFT_VERSION = "5.0"; TARGETED_DEVICE_FAMILY = "1"; GENERATE_INFOPLIST_FILE = "YES"; MARKETING_VERSION = "1.0"; CURRENT_PROJECT_VERSION = "1"; ENABLE_USER_SCRIPT_SANDBOXING = "NO"; CODE_SIGN_STYLE = "Automatic"; ONLY_ACTIVE_ARCH = "YES"; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; };
+		7B0247D4FB6596BA6BBA3F55 = {isa = XCConfigurationList; buildConfigurations = (327EFF72F3AFA9ACAE6DDFDA); defaultConfigurationName = Debug; };
+		8382B9CC685B23A136AD41A3 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = "com.example.widgetdemo"; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_KEY_CFBundleDisplayName = "Widget Demo"; INFOPLIST_KEY_UILaunchScreen_Generation = "YES"; INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Next Train finds the nearest T station.";}; };
+		24CCED45949F87B6967226CE = {isa = XCConfigurationList; buildConfigurations = (8382B9CC685B23A136AD41A3); defaultConfigurationName = Debug; };
+		60B9FA9D87234916F3DD7410 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = "com.example.widgetdemo.widgets"; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = "Config/Widgets-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Widget Demo"; INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Next Train finds the nearest T station."; SKIP_INSTALL = "YES";}; };
+		F2931002F3BD2262B2F05A36 = {isa = XCConfigurationList; buildConfigurations = (60B9FA9D87234916F3DD7410); defaultConfigurationName = Debug; };
+		6B886F369DF82183FEAE4DEC = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = "com.example.widgetdemo.uitests"; PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = "WidgetDemo";}; };
+		A9959C89A13C8135C2D4C140 = {isa = XCConfigurationList; buildConfigurations = (6B886F369DF82183FEAE4DEC); defaultConfigurationName = Debug; };
+	};
+	rootObject = 16A2E561C536A77CBFD10490;
+}

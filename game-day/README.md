@@ -4,6 +4,13 @@ A sports scoreboard in the style of Apple Sports. One tab per sport with every g
 
 I built this because I only have a limited amount of time to watch sports in the evenings. Game Day shows what's on, what channel it's on, which games have my fantasy players and which ones look like the best watch, so I can pick a game in a few seconds.
 
+<p>
+  <img src="screenshots/demo.gif" width="300" alt="Paging through tonight's NBA games, then stepping day by day through the NFL's week">
+  <img src="screenshots/home-screen-dark.png" width="300" alt="Game Day in dark mode">
+</p>
+
+*Recorded in the iOS Simulator with live data ([how](../README.md#about-the-recordings)).*
+
 ## Setup
 
 Everything you need to change is at the top of `widget.js`:
@@ -81,7 +88,7 @@ These rules are my own judgment of what makes a game worth watching, not an offi
 - **Fantasy rosters are a snapshot** and need to be updated by hand (see above).
 - **MLB is off by default.** It's the offseason, so the MLB tab is greyed out and its games aren't loaded. Set `MLB_IN_SEASON = true` when the season starts.
 
-## Screenshots
+## Every size
 
 | Small (your teams pinned) | Medium |
 | --- | --- |

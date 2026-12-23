@@ -2,6 +2,13 @@
 
 Boston MBTA subway status for every line at a glance, with your favorite line pinned to the top. When a line is suspended, shuttling or delayed, it shows where (between which stops) and for how long.
 
+<p>
+  <img src="screenshots/demo.gif" width="300" alt="Refreshing a Blue Line delay, then paging through the other alerts">
+  <img src="screenshots/home-screen-dark.png" width="300" alt="T Status in dark mode">
+</p>
+
+*Recorded in the iOS Simulator with live data ([how](../README.md#about-the-recordings)).*
+
 ## Setup: pick your line
 
 Open `widget.js` and change the first setting:
@@ -32,6 +39,8 @@ The map for each line:
 - **All lines:** Blue, Red, Orange, Green (B, C, D, E branches) and the Mattapan Trolley, each with its line-color badge.
 - **Where and how long:** each alert names the affected stretch ("Orient Hts – Bowdoin") and when it ends ("Thru Sunday").
 - **Map from the alert's words:** when an alert lists no stops but names a stretch ("between Airport and Government Center", "from JFK/UMass to Ashmont"), that stretch is drawn on the map. A delay that names no stretch leaves the map as is, and a suspension that names none marks the whole line.
+- **Line board:** extra large adds a tile each for Blue, Red, Orange and Green (Down, Delay, Minor, OK).
+- **Refresh button** on medium and larger.
 
 ### When the location can't be read
 
@@ -42,8 +51,6 @@ The stretch comes from the MBTA's own alert text. If an alert clearly covers onl
 ### Tested alerts
 
 Besides the sample data, it was checked against today's real Blue Line delay (named stretch, no stops listed) and realistic alerts on the long lines: Orange Line shuttles from Oak Grove to North Station (20-stop map), a Red Line suspension named only in text (JFK/UMass to Ashmont), and an Orange Line suspension worded in a way it can't read.
-- **Line board:** extra large adds a tile each for Blue, Red, Orange and Green (Down, Delay, Minor, OK).
-- **Refresh button** on medium and larger.
 
 ## Data and refresh
 
@@ -51,7 +58,7 @@ Besides the sample data, it was checked against today's real Blue Line delay (na
 - Refreshes on its own about every 15 minutes (iOS decides the exact timing), or on a tap of refresh.
 - Hosts: `api-v3.mbta.com`. No location.
 
-## Screenshots
+## Every size
 
 | Small | Medium |
 | --- | --- |

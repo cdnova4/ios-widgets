@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion="2700" version="1.7">
+<BuildAction><BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="CE499DEA30CFCE118F4FE85D" BuildableName="WidgetDemo.app" BlueprintName="WidgetDemo" ReferencedContainer="container:WidgetDemo.xcodeproj"/></BuildActionEntry></BuildActionEntries></BuildAction>
+<TestAction buildConfiguration="Debug"><Testables><TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="54B02AE91C8C6B0AAC069C84" BuildableName="WidgetDemoUITests.xctest" BlueprintName="WidgetDemoUITests" ReferencedContainer="container:WidgetDemo.xcodeproj"/></TestableReference></Testables></TestAction>
+<LaunchAction buildConfiguration="Debug"><BuildableProductRunnable><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="CE499DEA30CFCE118F4FE85D" BuildableName="WidgetDemo.app" BlueprintName="WidgetDemo" ReferencedContainer="container:WidgetDemo.xcodeproj"/></BuildableProductRunnable></LaunchAction>
+</Scheme>
