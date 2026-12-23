@@ -248,7 +248,7 @@ widget = {
       return Button({ action: "pick", args: { sport: s.id }, hidden: !!s.off, maxWidth: "infinity" },
         VStack({ spacing: 3, maxWidth: "infinity", height: h, ...(on ? { label: "Selected" } : s.off ? { label: "Off season" } : {}) },
           (st.logos || {})[s.id]
-            ? ZStack({ width: 25, height: 25, opacity: on ? 1 : s.off ? 0.3 : 0.5 }, Circle({ fill: { light: "#E5E5EA", dark: "#FFFFFF" } }), Image(st.logos[s.id], { mode: "fit", width: 18, height: 18, label: s.label }))
+            ? ZStack({ width: 25, height: 25 }, Circle({ fill: on ? { light: "#C7C7CC", dark: "#FFFFFF" } : { light: "#E5E5EA", dark: "#8E8E93" } }), Image(st.logos[s.id], { mode: "fit", width: 18, height: 18, label: s.label, opacity: on ? 1 : s.off ? 0.3 : 0.5 }))
             : Text(s.label, { font: 13, weight: on ? "bold" : "semibold", color: on ? INK : GRAY, lineLimit: 1, minScale: 0.8, height: 25 }),
           Capsule({ fill: RED, width: 22, height: 3, hidden: !on }))); }));
     const unit = week ? "week" : "day";
@@ -279,7 +279,7 @@ widget = {
     const accent = (g, h) => { const l = fanLgs(gameFan(g)); return Capsule({ fill: l.length ? LEAGUES[l[0]].color : "clear", width: 3, height: Math.max(12, h - 14), hidden: !l.length }); };
     const row1 = (g, h) => { const k = colorsOf(g), cell = (s, fill) => HStack({ spacing: 5 }, rank(s), badge(s, fill, 46), score(g, s, 15));
       return Link(urlOf(g, S), HStack({ spacing: 8, height: h, maxWidth: "infinity", label: say(g) }, accent(g, h), cell(g.a, k.a), cell(g.h, k.h), Spacer({ minLength: 4 }),
-        g.tv && g.st !== "post" && !(g.a.r || g.h.r) ? t(g.tv, 12, "regular", { color: GRAY, minScale: 0.75 }) : null,
+        g.tv && (g.st === "pre" || (g.st === "in" && !(g.a.r || g.h.r))) ? t(g.tv, 12, "regular", { color: GRAY, minScale: 0.75 }) : null,
         flame(g, 13),
         g.st === "in" ? HStack({ spacing: 4 }, liveDot(g), t(liveParts(g)[0], 13, "semibold", { color: RED }), t(liveParts(g)[1], 13, "regular", { color: GRAY, monospacedDigit: true, hidden: !liveParts(g)[1] }))
           : t(statusOf(g, ctx, week).filter(Boolean).join(g.st === "post" ? "/" : " "), 13, g.st === "pre" ? "regular" : "semibold", { color: g.st === "pre" ? GRAY : INK }))); };
@@ -305,15 +305,15 @@ widget = {
       const seen = new Set(mine.map(x => x.L.id + x.g.id));
       // Small has no day arrows, so it always shows today's slate, whatever day a larger size was stepped to.
       const todays = (st.days || {})[S.id + ":" + ymd(today)]?.games || games;
-      const favs = [...mine, ...todays.filter(g => !seen.has(S.id + g.id)).map(g => ({ g, L: S }))];
+      const favs = [...mine.map(x => ({ ...x, fav: true })), ...todays.filter(g => !seen.has(S.id + g.id)).map(g => ({ g, L: S }))];
       const on = SPORTS.filter(s => !s.off), nextSport = on[(on.findIndex(s => s.id === S.id) + 1) % on.length];
-      const sline = (g, s, fill) => HStack({ spacing: 4, maxWidth: "infinity" }, ...badge(s, fill, 38), Spacer({ minLength: 0 }), score(g, s, 13));
-      // The status column: the time, the period or "Final" on top, the league (and the day, if not today) under it.
-      const two = (g, L) => { const other = dayOf(g.start, ET) !== today, wd = formatOf(ctx.locale, { weekday: "short", timeZone: ctx.timeZone }).format(new Date(g.start));
-        if (g.st === "pre") return [g.tbd ? "TBD" : clockOf(g, ctx), L.label + (other ? " " + wd : "")];
+      const sline = (g, s, fill) => HStack({ spacing: 4, maxWidth: "infinity" }, ...badge(s, fill, s.ab.length > 3 ? 46 : 38), Spacer({ minLength: 0 }), score(g, s, 13));
+      // The status column: the time, the period or "Final" on top. Under it the league (and the day, if not today) for your teams, the channel for the rest.
+      const two = (g, L, mine) => { const other = dayOf(g.start, ET) !== today, wd = formatOf(ctx.locale, { weekday: "short", timeZone: ctx.timeZone }).format(new Date(g.start));
+        if (g.st === "pre") return [g.tbd ? "TBD" : clockOf(g, ctx), !mine && g.tv ? g.tv : L.label + (other ? " " + wd : "")];
         if (g.st === "in") return [liveParts(g)[0], L.label];
         return [g.det.split("/")[0] || "Final", L.label]; };
-      const srow = ({ g, L }, h) => { const k = colorsOf(g), [a, b] = two(g, L);
+      const srow = ({ g, L, fav }, h) => { const k = colorsOf(g), [a, b] = two(g, L, fav);
         return HStack({ spacing: 4, height: h, maxWidth: "infinity", label: L.label + ": " + sayGame(g, ctx, false) }, VStack({ spacing: 4, maxWidth: "infinity" }, sline(g, g.a, k.a), sline(g, g.h, k.h)),
           VStack({ align: "trailing", spacing: 2, width: 50 }, t(a, 13, "semibold", { color: topColor(g), minScale: 0.7 }), t(b, 12, "regular", { color: GRAY, minScale: 0.7 }))); };
       const go = Button({ action: "cycle" }, Icon("arrows-left-right", { font: 15, weight: "bold", color: INK, width: 32, height: 32, background: FILL2, clip: "circle", label: "Next sport, " + nextSport.label }));
