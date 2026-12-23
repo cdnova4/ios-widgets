@@ -84,13 +84,16 @@ const NATIONAL_TV = /^(ESPN|ESPN2|ABC|TNT|truTV|TBS|NBC|FOX|CBS|NFL Network|NFL 
 const RIVALS = ["PIT-BAL", "PIT-CLE", "PIT-CIN", "DAL-PHI", "GB-CHI", "KC-LV", "NE-NYJ", "NE-BUF", "SF-SEA", "NYG-DAL", "WSH-DAL",
   "BOS-MTL", "BOS-TOR", "NYR-NYI", "NYR-NJ", "EDM-CGY", "PIT-PHI", "TOR-MTL", "BOS-NY", "BOS-LAL", "BOS-PHI", "LAL-LAC", "GS-LAL"];
 // Where it's on: a national channel first, then the home team's local one, then any. Short names only ("Prime", not "Prime Video").
-const TV_SHORT = { "Prime Video": "Prime", "NBC Sports Boston": "NBCS-BOS", "NFL Network": "NFLN", "NBA TV": "NBATV", "NHL Network": "NHLN", "Peacock": "Peacock", "NBA League Pass": "NBA LP", "DAZN (YES)": "DAZN/YES" };
+const TV_SHORT = { "Prime Video": "Prime", "Prime Video (Local)": "Prime", "NFL Network": "NFLN", "NBA TV": "NBATV", "NHL Network": "NHLN", "SEC Network": "SECN", "ACC Network": "ACCN", "NBA League Pass": "NBA LP", "DAZN (YES)": "DAZN/YES",
+  "NBC Sports Boston": "NBC Boston", "NBC Sports Phil": "NBC Philly", "NBC Sports Philadelphia": "NBC Philly", "NBC Sports BA": "NBC Bay", "NBC Sports Bay Area": "NBC Bay",
+  "Spectrum Sports Net": "Spectrum", "Spectrum Sports Net +": "Spectrum+", "Scripps Sports": "Scripps", "Altitude 2 Sports": "Altitude 2", "The Spot - MTN": "The Spot",
+  "Arizona's Family 3TV": "AZ 3TV", "Arizona's Family CBS5": "AZ CBS5", "BlazerVision": "Blazers", "ClipperVision": "Clippers", "Pelicans.com": "Pelicans", "Thunder App": "Thunder" };
 const tvOf = c => {
   const all = [...(c?.broadcasts || []).flatMap(b => (b.names || []).map(n => [String(b.market?.type || b.market || ""), n])),
     ...(c?.geoBroadcasts || []).map(b => [String(b.market?.type || ""), b.media?.shortName])].filter(x => x[1]);
   const pick = all.find(x => /national/i.test(x[0])) || all.find(x => /home/i.test(x[0])) || all[0];
   const n = pick ? String(pick[1]).trim() : "";
-  return (TV_SHORT[n] || n).slice(0, 9);
+  return (TV_SHORT[n] || n).slice(0, 10);
 };
 // Share of games won, from a record like "18-8" or "20-9-4" (overtime losses count as losses).
 const pctOf = x => { const n = String(x.records?.[0]?.summary || "").split("-").map(Number); const gp = n.reduce((p, v) => p + v, 0);
@@ -289,7 +292,7 @@ widget = {
         score(g, s, 15)); };
     const status2 = g => { const [a, b] = statusOf(g, ctx, week);
       return VStack({ align: "trailing", spacing: 3, width: 82 }, HStack({ spacing: 4 }, flame(g, 12), t((g.st === "in" ? "● " : "") + (a || b), 13, "semibold", { color: topColor(g) })),
-        t([a ? b : "", g.st === "post" ? "" : g.tv].filter(Boolean).join(" · "), 12, "regular", { color: GRAY, minScale: 0.8, hidden: !((a && b) || (g.st !== "post" && g.tv)) })); };
+        t([a ? b : "", g.st === "post" ? "" : g.tv].filter(Boolean).join(" · "), 12, "regular", { color: GRAY, minScale: 0.74, hidden: !((a && b) || (g.st !== "post" && g.tv)) })); };
     const row2 = (g, h) => { const k = colorsOf(g);
       return Link(urlOf(g, S), HStack({ spacing: 10, height: h, maxWidth: "infinity", label: say(g) }, accent(g, h),
         VStack({ align: "leading", spacing: 4, maxWidth: "infinity" }, line(g, g.a, k.a), line(g, g.h, k.h)), status2(g))); };
