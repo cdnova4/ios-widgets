@@ -84,7 +84,7 @@ const NATIONAL_TV = /^(ESPN|ESPN2|ABC|TNT|truTV|TBS|NBC|FOX|CBS|NFL Network|NFL 
 const RIVALS = ["PIT-BAL", "PIT-CLE", "PIT-CIN", "DAL-PHI", "GB-CHI", "KC-LV", "NE-NYJ", "NE-BUF", "SF-SEA", "NYG-DAL", "WSH-DAL",
   "BOS-MTL", "BOS-TOR", "NYR-NYI", "NYR-NJ", "EDM-CGY", "PIT-PHI", "TOR-MTL", "BOS-NY", "BOS-LAL", "BOS-PHI", "LAL-LAC", "GS-LAL"];
 // Where it's on: a national channel first, then the home team's local one, then any. Short names only ("Prime", not "Prime Video").
-const TV_SHORT = { "Prime Video": "Prime", "NBC Sports Boston": "NBCS-BOS", "NFL Network": "NFLN", "NBA TV": "NBATV", "NHL Network": "NHLN", "Peacock": "Peacock" };
+const TV_SHORT = { "Prime Video": "Prime", "NBC Sports Boston": "NBCS-BOS", "NFL Network": "NFLN", "NBA TV": "NBATV", "NHL Network": "NHLN", "Peacock": "Peacock", "NBA League Pass": "NBA LP", "DAZN (YES)": "DAZN/YES" };
 const tvOf = c => {
   const all = [...(c?.broadcasts || []).flatMap(b => (b.names || []).map(n => [String(b.market?.type || b.market || ""), n])),
     ...(c?.geoBroadcasts || []).map(b => [String(b.market?.type || ""), b.media?.shortName])].filter(x => x[1]);

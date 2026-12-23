@@ -74,7 +74,10 @@ final class DemoTests: XCTestCase {
     func at(_ lat: Double, _ lng: Double) { XCUIDevice.shared.location = XCUILocation(location: CLLocation(latitude: lat, longitude: lng)) }
 
     func testGameDay() {
+        at(42.35639, -71.06242)
         goTo(page: 2)
+        tap(345, 124, wait: 4)                                        // fresh train times
+        tap(175, 324, wait: 1); tap(340, 368, wait: 4)                // the NBA, with fresh games
         clip("game-day") {
             tap(338, 621, wait: 1.5)                                  // next page of tonight's NBA games
             tap(70, 324, wait: 1.2)                                   // NFL

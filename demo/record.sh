@@ -65,4 +65,4 @@ shots() {
   xcrun simctl ui "$UDID" appearance light
 }
 
-for step in "$@"; do $step; done
+for step in "$@"; do ${=step}; done
