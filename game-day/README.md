@@ -38,7 +38,7 @@ const MLB_IN_SEASON = false;
 
 ### Small and Lock Screen: your teams pinned
 
-The small widget pins each favorite team's game today, or its next game if it isn't playing today, at the top (soonest first). Each pinned row says the league ("NHL") and, for a game on another day, the weekday ("NFL Sun"). Today's games for the selected sport follow on the next pages, and the round button switches sports.
+The small widget pins each favorite team's game today, or its next game if it isn't playing today, at the top (soonest first). Each pinned row says the league ("NHL") and, for a game on another day, the weekday ("NFL Sun"). Today's games for the selected sport follow on the next pages, with the channel under the start time of each upcoming game. The round button switches sports.
 
 The Lock Screen widgets show only your teams' next game.
 
