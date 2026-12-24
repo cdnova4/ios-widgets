@@ -84,3 +84,7 @@ The GIFs and Home Screen screenshots are real WidgetKit widgets running this rep
 They don't run inside the Claude app, because the simulator can't install App Store apps. Instead, [`demo/`](demo/) has a small app that stands in for Claude's widget runtime, so spacing and small details can differ a little from the real thing. Its widgets are labeled "Widget Demo".
 
 The size galleries in each widget's README are rendered previews from the widget layout checker, using sample data.
+
+## License
+
+[MIT](LICENSE). The Phosphor icons in `demo/` have their own [MIT license](demo/PHOSPHOR-LICENSE).
